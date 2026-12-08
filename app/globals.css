@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-navy: #00183D;
+  --color-royal: #1565CD;
+  --color-sky: #2686F6;
+  --color-sage: #D0F0E2;
+  --color-ivory: #FAF8F3;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: #FAF8F3;
+  color: #00183D;
+}
+
+@keyframes blobMorph {
+  0%, 100% {
+    border-radius: 62% 38% 46% 54% / 52% 60% 40% 48%;
+  }
+  33% {
+    border-radius: 44% 56% 62% 38% / 42% 38% 62% 58%;
+  }
+  66% {
+    border-radius: 55% 45% 36% 64% / 60% 44% 56% 40%;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-blob {
+  animation: blobMorph 8s ease-in-out infinite, gentleFloat 5s ease-in-out infinite;
 }
